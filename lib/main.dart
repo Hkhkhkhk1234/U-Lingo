@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:ulingo/screens/welcome_page.dart';
 import 'screens/language_selection_screen.dart';
 import 'screens/dashboard_screen.dart';
@@ -12,9 +13,21 @@ import 'firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Load environment variables
+  try {
+    await dotenv.load(fileName: ".env");
+    print('✅ Environment variables loaded successfully');
+  } catch (e) {
+    print('❌ Error loading .env file: $e');
+    print('⚠️ Make sure .env file exists in project root');
+  }
+
+  // Initialize Firebase
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
+
   runApp(const ULingoApp());
 }
 
@@ -119,7 +132,7 @@ class AuthWrapper extends StatelessWidget {
             // ADMIN FLOW
             // ============================================
             if (isAdmin) {
-              print('🔑 ADMIN FLOW DETECTED');
+              print('🔒 ADMIN FLOW DETECTED');
 
               // Email not verified - show admin verification page
               if (!user.emailVerified) {

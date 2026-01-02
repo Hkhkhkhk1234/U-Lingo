@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class ChatbotScreen extends StatefulWidget {
   const ChatbotScreen({Key? key}) : super(key: key);
@@ -10,7 +11,8 @@ class ChatbotScreen extends StatefulWidget {
 }
 
 class _ChatbotScreenState extends State<ChatbotScreen> {
-  static const String OPENROUTER_API_KEY = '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';
+  // Get API key from environment variables
+  String get _apiKey => dotenv.env['OPENROUTER_API_KEY'] ?? '';
 
   final TextEditingController _messageController = TextEditingController();
   final List<ChatMessage> _messages = [];
@@ -20,17 +22,45 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
   @override
   void initState() {
     super.initState();
-    _messages.add(
-      ChatMessage(
-        text: 'Hello! I\'m your U-Lingo AI assistant powered by DeepSeek. Ask me anything about learning Mandarin!',
-        isUser: false,
-        timestamp: DateTime.now(),
-      ),
-    );
+
+    // Check if API key is loaded
+    if (_apiKey.isEmpty) {
+      print('⚠️ WARNING: OPENROUTER_API_KEY not found in .env file');
+      _messages.add(
+        ChatMessage(
+          text: 'Error: API key not configured. Please check your .env file.',
+          isUser: false,
+          timestamp: DateTime.now(),
+        ),
+      );
+    } else {
+      print('✅ API key loaded successfully');
+      _messages.add(
+        ChatMessage(
+          text: 'Hello! I\'m your U-Lingo AI assistant powered by DeepSeek. Ask me anything about learning Mandarin!',
+          isUser: false,
+          timestamp: DateTime.now(),
+        ),
+      );
+    }
   }
 
   void _sendMessage() async {
     if (_messageController.text.trim().isEmpty) return;
+
+    // Check if API key is available
+    if (_apiKey.isEmpty) {
+      setState(() {
+        _messages.add(
+          ChatMessage(
+            text: 'Cannot send message: API key not configured.',
+            isUser: false,
+            timestamp: DateTime.now(),
+          ),
+        );
+      });
+      return;
+    }
 
     final userMessage = ChatMessage(
       text: _messageController.text.trim(),
@@ -79,7 +109,8 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
     final url = Uri.parse('https://openrouter.ai/api/v1/chat/completions');
 
     final conversationHistory = _messages
-        .where((msg) => !msg.text.contains('powered by DeepSeek'))
+        .where((msg) => !msg.text.contains('powered by DeepSeek') &&
+        !msg.text.contains('API key not configured'))
         .map((msg) => {
       'role': msg.isUser ? 'user' : 'assistant',
       'content': msg.text,
@@ -99,7 +130,7 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
     final response = await http.post(
       url,
       headers: {
-        'Authorization': 'Bearer $OPENROUTER_API_KEY',
+        'Authorization': 'Bearer $_apiKey',
         'Content-Type': 'application/json',
         'HTTP-Referer': 'https://ulingo.app',
         'X-Title': 'U-Lingo',
