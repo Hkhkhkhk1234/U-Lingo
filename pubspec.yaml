@@ -15,11 +15,8 @@ dependencies:
   firebase_auth: ^5.3.3
   cloud_firestore: ^5.6.12
   http: ^1.1.0
-  fl_chart: ^0.66.0
-
-  # Environment variables
   flutter_dotenv: ^5.1.0
-
+  fl_chart: ^0.66.0
   # UI
   cupertino_icons: ^1.0.2
   audioplayers: ^6.1.0
@@ -39,8 +36,9 @@ flutter_launcher_icons:
 flutter:
   uses-material-design: true
   assets:
+    - .env
     - assets/logo.png
     - assets/mascot.png
     - assets/icons/
     - assets/images/
-    - .env  # Add this line to include .env file
+
