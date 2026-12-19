@@ -174,20 +174,7 @@ class DashboardHome extends StatelessWidget {
     final data = userDoc.data()!;
     final lastAccess = DateTime.parse(data['lastAccessDate'] ?? DateTime.now().toIso8601String());
     final today = DateTime.now();
-    final difference = today.difference(lastAccess).inDays;
-
-    int newStreak = data['streak'] ?? 0;
-
-    // Streak logic implementation
-    if (difference == 1) {
-      // Consecutive day - increment streak
-      newStreak++;
-    } else if (difference > 1) {
-      // Streak broken - reset to day 1
-      // User gets credit for today's access
-      newStreak = 1;
-    }
-    // If difference == 0, same day access - no change to streak
+    final newStreak = calculateStreak(data['streak'] ?? 0, lastAccess, today);
 
     // Update both streak counter and access timestamp atomically
     await FirebaseFirestore.instance.collection('users').doc(userId).update({
@@ -491,4 +478,18 @@ class _AchievementCard extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Returns the streak after an access at [now], given the [lastAccess] time.
+///
+/// Compares calendar dates, not 24-hour periods, so the time of day does not
+/// matter. UTC dates are used so that every day is exactly 24 hours long.
+int calculateStreak(int currentStreak, DateTime lastAccess, DateTime now) {
+  final lastDate = DateTime.utc(lastAccess.year, lastAccess.month, lastAccess.day);
+  final currentDate = DateTime.utc(now.year, now.month, now.day);
+  final daysApart = currentDate.difference(lastDate).inDays;
+
+  if (daysApart == 1) return currentStreak + 1; // Next day
+  if (daysApart > 1) return 1; // Missed at least one day
+  return currentStreak; // Same day
 }
