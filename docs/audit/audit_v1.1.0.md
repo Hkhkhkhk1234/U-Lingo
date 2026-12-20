@@ -4,7 +4,7 @@ Complete this checklist after the four CRs are merged and before tagging `v1.1.0
 
 | Field | Value |
 |---|---|
-| Auditor | To be confirmed by the group |
+| Auditor | Shanyan0219 |
 | Date | 2026-12-20 (draft results) |
 | Commit audited | `33950e1`, plus this release branch |
 
@@ -26,7 +26,7 @@ Complete this checklist after the four CRs are merged and before tagging `v1.1.0
 | P1 | Every change has an approved CR | Pass | Approval comments on issues #11 to #14 |
 | P2 | Only the files in each CR's scope changed (`git diff --stat BL-0-v1.0.0`) | Pass | App and test changes match the CR scopes. The other changes are SCM and release files |
 | P3 | Branches, commits, PRs and tags follow the naming rules | Pass | CR branches, commits and PR titles follow section 4 of the SCM plan |
-| P4 | Every PR was approved by someone other than its author | Fail | See discrepancy 1 |
+| P4 | Every PR was approved by someone other than its author | Pass | See discrepancy 1 |
 | P5 | Frozen items are unchanged: `lib/main.dart`, `lib/firebase_options.dart`, `firebase.json` | Pass | No difference from `BL-0-v1.0.0` |
 | P6 | No real key in tracked files; `.env` is not tracked | Pass | Only `.env.example` is tracked. Old keys remain in the Git history (see discrepancy 2) |
 | P7 | `pubspec.yaml` version, `CHANGELOG.md` heading and release tag match | Pending | `pubspec.yaml` and `CHANGELOG.md` both say 1.1.0. Check the tag after it is created |
@@ -36,13 +36,13 @@ Complete this checklist after the four CRs are merged and before tagging `v1.1.0
 
 | No. | Discrepancy | Corrective action | Closed on |
 |---|---|---|---|
-| 1 | The last commit of PR #18 (`8c41018`) was written by the member who approved it | Another member reviews `8c41018` and comments on PR #18 | Open |
+| 1 | The last commit of PR #18 (`8c41018`) was written by the member who approved it | Another member reviews `8c41018` and comments on PR #18 | 2026-12-20 |
 | 2 | Commits `ebe1c2d` and `cfbc76f` contain old API keys | The group confirmed that the keys are revoked | 2026-12-20 |
 
 ## Decision
 
 | Field | Value |
 |---|---|
-| Release approved (Yes/No) | |
-| Approved by | |
-| Date | |
+| Release approved (Yes/No) | Yes |
+| Approved by | Shanyan0219 |
+| Date | 2026-12-20 |
