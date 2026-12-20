@@ -1,0 +1,28 @@
+CR-02: simulated change (no behaviour was changed or tested)
+Commits: 1ccfe4f, 8c41018. Merge: 33950e1
+
+> git diff b868a52 8c41018 -- lib/screens/chatbot_screen.dart .env.example
+diff --git a/.env.example b/.env.example
+index 91830ed..b0fe2de 100644
+--- a/.env.example
++++ b/.env.example
+@@ -1,2 +1,3 @@
+ OPENROUTER_API_KEY=your-openrouter-key-here
+-ELEVENLABS_API_KEY=your-elevenlabs-key-here
+\ No newline at end of file
++ELEVENLABS_API_KEY=your-elevenlabs-key-here
++OPENROUTER_MODEL=your-openrouter-model-id-here
+diff --git a/lib/screens/chatbot_screen.dart b/lib/screens/chatbot_screen.dart
+index 86546e0..c954c82 100644
+--- a/lib/screens/chatbot_screen.dart
++++ b/lib/screens/chatbot_screen.dart
+@@ -160,6 +160,9 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
+         'X-Title': 'U-Lingo', // App identifier for OpenRouter
+       },
+       body: jsonEncode({
++        // SIMULATED CR-02: read the model id from OPENROUTER_MODEL in .env, with a
++        // supported default if the key is missing. Planned change:
++        // 'model': dotenv.env['OPENROUTER_MODEL'] ?? '<supported model id>',
+         'model': 'baidu/ernie-5.5-flash-preview:free', // Free tier DeepSeek model
+         'messages': conversationHistory,
+       }),
