@@ -160,6 +160,9 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
         'X-Title': 'U-Lingo', // App identifier for OpenRouter
       },
       body: jsonEncode({
+        // SIMULATED CR-02: read the model id from OPENROUTER_MODEL in .env, with a
+        // supported default if the key is missing. Planned change:
+        // 'model': dotenv.env['OPENROUTER_MODEL'] ?? '<supported model id>',
         'model': 'baidu/ernie-5.5-flash-preview:free', // Free tier DeepSeek model
         'messages': conversationHistory,
       }),
