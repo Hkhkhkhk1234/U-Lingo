@@ -37,7 +37,7 @@ Complete this checklist after the four CRs are merged and before tagging `v1.1.0
 | No. | Discrepancy | Corrective action | Closed on |
 |---|---|---|---|
 | 1 | The last commit of PR #18 (`8c41018`) was written by the member who approved it | Another member reviews `8c41018` and comments on PR #18 | Open |
-| 2 | Commits `ebe1c2d` and `cfbc76f` contain old API keys | The group confirms that the keys are revoked | Open |
+| 2 | Commits `ebe1c2d` and `cfbc76f` contain old API keys | The group confirmed that the keys are revoked | 2026-12-20 |
 
 ## Decision
 
