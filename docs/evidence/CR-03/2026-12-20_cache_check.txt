@@ -1,0 +1,15 @@
+CR-03: cache check with a fake HTTP client (not the real ElevenLabs API)
+Commit: 33950e1
+Date: 2026-12-20 11:17 (UTC+8)
+Flutter 3.35.7, Dart 3.9.2, Windows. Local folder paths are shortened.
+
+> flutter test test/tts_cache_check_test.dart
+00:00 +0: loading test/tts_cache_check_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: 3 plays of one word send 1 request
+00:00 +1: a failed request is not cached and works on retry
+ElevenLabs API Error: 429 - quota
+00:00 +2: different words and voices do not share audio
+00:00 +3: (tearDownAll)
+00:00 +3: All tests passed!
+Exit code: 0

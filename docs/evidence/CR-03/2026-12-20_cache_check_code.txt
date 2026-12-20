@@ -1,0 +1,40 @@
+// CR-03 check: counts HTTP requests with a fake client. Copy into test/ to run it.
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:ulingo/services/elevenlabs_service.dart';
+
+void main() {
+  setUpAll(() => dotenv.testLoad(fileInput: 'ELEVENLABS_API_KEY=fake'));
+
+  test('3 plays of one word send 1 request', () async {
+    var n = 0;
+    await http.runWithClient(() async {
+      for (var i = 0; i < 3; i++) {
+        expect(await ElevenLabsService.textToSpeech('ni hao'), isNotNull);
+      }
+    }, () => MockClient((r) async { n++; return http.Response.bytes([1, 2, 3], 200); }));
+    expect(n, 1);
+  });
+
+  test('a failed request is not cached and works on retry', () async {
+    var n = 0;
+    await http.runWithClient(() async {
+      expect(await ElevenLabsService.textToSpeech('xie xie'), isNull);
+      expect(await ElevenLabsService.textToSpeech('xie xie'), isNotNull);
+    }, () => MockClient((r) async { n++; return n == 1 ? http.Response('quota', 429) : http.Response.bytes([9], 200); }));
+    expect(n, 2);
+  });
+
+  test('different words and voices do not share audio', () async {
+    var n = 0;
+    await http.runWithClient(() async {
+      final a = await ElevenLabsService.textToSpeech('yi');
+      final b = await ElevenLabsService.textToSpeech('er');
+      final c = await ElevenLabsService.textToSpeech('yi', voiceId: 'other');
+      expect({a!.first, b!.first, c!.first}.length, 3);
+    }, () => MockClient((r) async { n++; return http.Response.bytes([n], 200); }));
+    expect(n, 3);
+  });
+}

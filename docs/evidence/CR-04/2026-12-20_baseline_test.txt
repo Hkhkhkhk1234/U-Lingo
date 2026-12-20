@@ -1,0 +1,20 @@
+CR-04: the original test at baseline BL-0-v1.0.0 (before)
+Commit: 6a21c6e
+Date: 2026-12-20 11:17 (UTC+8)
+Flutter 3.35.7, Dart 3.9.2, Windows. Local folder paths are shortened.
+
+> flutter test
+00:00 +0: loading test/widget_test.dart
+Error: Couldn't resolve the package 'ulingo_v4' in 'package:ulingo_v4/main.dart'.
+test/widget_test.dart:11:8: Error: Not found: 'package:ulingo_v4/main.dart'
+import 'package:ulingo_v4/main.dart';
+       ^
+00:00 +0 -1: loading test/widget_test.dart [E]
+  Failed to load "test/widget_test.dart":
+  Compilation failed for testPath=test/widget_test.dart: Error: Couldn't resolve the package 'ulingo_v4' in 'package:ulingo_v4/main.dart'.
+  test/widget_test.dart:11:8: Error: Not found: 'package:ulingo_v4/main.dart'
+  import 'package:ulingo_v4/main.dart';
+         ^
+  .
+00:00 +0 -1: Some tests failed.
+Exit code: 1
