@@ -39,6 +39,15 @@ class ElevenLabsService {
   /// and accurate Chinese tone reproduction.
   static const String _voiceId = 'pNInz6obpgDQGcFmaJgB'; // Adam (multilingual)
 
+  /// Maximum number of audio clips kept in memory.
+  static const int _maxCacheEntries = 50;
+
+  /// Audio already generated in this session, keyed by voice and text.
+  ///
+  /// Replaying a word uses this instead of a new API request, which saves
+  /// character quota. The cache is cleared when the app closes.
+  static final Map<String, Uint8List> _audioCache = {};
+
   /// Converts text to speech audio using ElevenLabs API.
   ///
   /// Returns audio data as raw bytes (MP3 format) that can be played
@@ -61,8 +70,13 @@ class ElevenLabsService {
   /// Error handling: Returns null on failure with console logging for debugging.
   /// Callers should handle null gracefully (e.g., show cached audio or error message).
   static Future<Uint8List?> textToSpeech(String text, {String? voiceId}) async {
+    final voice = voiceId ?? _voiceId;
+    final cacheKey = '$voice|$text';
+    final cachedAudio = _audioCache[cacheKey];
+    if (cachedAudio != null) return cachedAudio;
+
     try {
-      final url = Uri.parse('$_baseUrl/text-to-speech/${voiceId ?? _voiceId}');
+      final url = Uri.parse('$_baseUrl/text-to-speech/$voice');
 
       final response = await http.post(
         url,
@@ -94,6 +108,12 @@ class ElevenLabsService {
       );
 
       if (response.statusCode == 200) {
+        // Only successful audio is cached, so a failed request can be retried
+        if (_audioCache.length >= _maxCacheEntries) {
+          _audioCache.remove(_audioCache.keys.first); // Remove the oldest
+        }
+        _audioCache[cacheKey] = response.bodyBytes;
+
         // Return raw audio bytes for immediate playback
         return response.bodyBytes;
       } else {
